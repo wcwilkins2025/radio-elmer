@@ -62,6 +62,7 @@ try { const t = localStorage.getItem("theme"); if (t && t !== "auto") document.d
 <li><a href="#backups">Backups &amp; files</a></li>
 <li><a href="#auto">Auto-connect and Live</a></li>
 <li><a href="#app">App settings and your files</a></li>
+<li><a href="#elmer">Ask Elmer (optional AI helper)</a></li>
 <li><a href="#safety">Safety built in</a></li>
 <li><a href="#trouble">Troubleshooting</a></li>
 <li><a href="#chirp">Radio Elmer and the CHIRP app</a></li>
@@ -111,12 +112,13 @@ try { const t = localStorage.getItem("theme"); if (t && t !== "auto") document.d
 
 <section id="assistant">
 <h2>3. The setup assistant</h2>
-<p>The first time you start Radio Elmer, the setup assistant walks you through four things. You can run it again any time from <b>⚙ App settings → Open the setup assistant</b>.</p>
+<p>The first time you start Radio Elmer, the setup assistant asks a few short questions. A licence and a radio are both optional. You can run it again any time from <b>⚙ App settings → Open the setup assistant</b>.</p>
 <ol>
-<li><b>Your licence.</b> Type your call sign and press <b>Look up</b>. Radio Elmer fills in your licence class and expiry from FCC records (through callook.info). Check them and continue. No licence yet? Leave it blank; you can still listen online and program NOAA weather channels. A GMRS licence can be added by hand.</li>
+<li><b>Which licence do you have?</b> None yet, GMRS, amateur (ham), or both. For ham, type your call sign and press <b>Look up</b>: Radio Elmer fills in your licence class and expiry from FCC records (through callook.info). For GMRS, type your call sign. With <b>None yet</b>, Radio Elmer starts you in 🎓 Learn radio; you can still listen online and program NOAA weather channels.</li>
+<li><b>How much help would you like?</b> The Experience level, suggested from your licence (New to radio with none). Change it any time with the slider.</li>
 <li><b>Your home location.</b> Type your town as <i>City, ST</i> (for example <i>Waco, TX</i>), or use the computer's location. It's used to find nearby repeaters, weather stations and online receivers.</li>
-<li><b>Your radios.</b> Start typing the make and model and pick it from the list. Give it a nickname if you like, and say whether it's your <b>base station</b> (the main rig, usually mobile or at home) or a <b>portable</b> (a handheld). Add as many as you have. Models marked <b>✓ tested</b> have been tried with Radio Elmer; the others use the same CHIRP drivers but haven't been tried here yet.</li>
-<li><b>All set.</b> Plug in the cable, pick the radio and its port at the top, and press <b>Read from radio</b>.</li>
+<li><b>Your radios</b>, if you have any. Start typing the make and model and pick it from the list. Give it a nickname if you like, and say whether it's your <b>base station</b> (the main rig, usually mobile or at home) or a <b>portable</b> (a handheld). Models marked <b>✓ tested</b> have been tried with Radio Elmer; the others use the same CHIRP drivers but haven't been tried here yet. No radio yet? Press Next.</li>
+<li><b>All set.</b> With a radio: plug in the cable, pick the radio and its port at the top, and press <b>Read from radio</b>. Without one, Finish opens 🎓 Learn radio.</li>
 </ol>
 </section>
 
@@ -133,10 +135,39 @@ try { const t = localStorage.getItem("theme"); if (t && t !== "auto") document.d
 <tr><td><span class="k">Send to radio…</span></td><td>Shows your changes and, after you confirm, writes them to the radio. The number shows how many changes are waiting.</td></tr>
 <tr><td><span class="k">⚙</span> and the colour list</td><td>App settings, and the colour scheme.</td></tr>
 <tr><td><span class="k">?</span></td><td>This manual (the <b>📖 Manual</b> tab).</td></tr>
-<tr><td>Auto-connect, Live</td><td>See <a href="#auto">Auto-connect and Live</a>.</td></tr>
+<tr><td>Experience slider</td><td>How much help Radio Elmer shows. See <a href="#levels">Experience and step-by-step guides</a> below.</td></tr>
+<tr><td>Auto-connect, Live</td><td>See <a href="#auto">Auto-connect and Live</a>. Hidden at the first two experience levels, unless they're switched on.</td></tr>
 </table>
 <h3>The tabs</h3>
-<p><b>Channels</b>, <b>Check</b>, <b>Find repeaters</b>, <b>Weather</b>, <b>Range test</b> (UV-50X2), <b>Equipment</b>, <b>Setup guide</b>, <b>Licenses</b>, <b>🎧 Listen</b>, <b>Trips &amp; imports</b>, <b>Radio settings</b>, <b>Backups &amp; files</b>, <b>⚙ App settings</b> and <b>📖 Manual</b>. Until a radio has been read, only the start panel, backups and settings are shown.</p>
+<p><b>🎓 Learn radio</b> (lessons and paths; see below), <b>🧭 Start here</b> (step-by-step guides; see below), <b>Channels</b>, <b>Check</b>, <b>💬 Ask Elmer</b>, <b>Find repeaters</b>, <b>Weather</b>, <b>Range test</b> (UV-50X2), <b>Equipment</b>, <b>Setup guide</b>, <b>Licenses</b>, <b>🎧 Listen</b>, <b>Trips &amp; imports</b>, <b>Radio settings</b>, <b>Backups &amp; files</b>, <b>⚙ App settings</b> and <b>📖 Manual</b>. Until a radio has been read (or an image opened), the tabs that show a radio's channels (Channels, Check, Radio settings, Trips &amp; imports, Range test) are hidden; everything else works without a radio.</p>
+</section>
+
+<h3 id="levels">Experience and step-by-step guides</h3>
+<p>Slide <b>Experience</b> in the top bar to set how much help you get. It only changes what's shown: the licence checks, the locked home channels and the confirmation before every send are the same at every level. The setup assistant asks once; change it any time.</p>
+<table>
+<tr><th>Level</th><th>What you see</th></tr>
+<tr><td><b>1 · New to radio</b></td><td>Radio Elmer opens on <b>🧭 Start here</b>. Fewer tabs: Start here, Channels, Ask Elmer, Find repeaters, Weather, Equipment, SWR test, Licenses, Backups, App settings and Manual. <b>Channels</b> is simpler: each channel shows its name, what it is (repeater and how far away, radio to radio, weather or listen only) and its frequency, with the home channels marked 🔒. Point at a row for the offset, tone and power; click it to change it. Each guide step says why it matters and what to do if it doesn't work.</td></tr>
+<tr><td><b>2 · Learning</b></td><td>Opens on Start here. Adds Check, Range test, Setup guide, Listen and Trips, and the full Channels table. Each step has a short why.</td></tr>
+<tr><td><b>3 · Comfortable</b></td><td>Every tab, as before. Guides are on Start here when you want them, with the steps only.</td></tr>
+<tr><td><b>4 · Expert</b></td><td>Every tab, no Start here and no guides.</td></tr>
+</table>
+<p><b>🧭 Start here</b> lists the guides: <i>Set up my first radio</i>, <i>Add repeaters near home</i>, <i>Add repeaters for a trip</i>, <i>Copy my base radio to my handhelds</i>, <i>Test my antenna (SWR)</i>, <i>Find and use GMRS repeaters</i>, <i>Send my changes to the radio</i>, <i>Add weather channels</i>, <i>Undo changes or restore a backup</i>, <i>My radio won't scan or talk</i>, and from level 2 <i>Find out what I can reach</i> (the range test) and <i>Load a saved trip or a shared plan</i>. Press one and a box at the top of the screen shows one step at a time, staying with you as you move between tabs. A button in the box often does the step for you (Read from radio, Add, Send to radio…), and <b>Take me there</b> opens the right tab. When Radio Elmer sees a step done, such as the radio read, repeaters added or changes sent, it shows <b>✓ Done</b>; press <b>Next</b>. <b>Skip</b> moves on anyway, <b>← Back</b> goes back, and <b>✕ Close</b> stops the guide (Start here remembers where you were). Ask Elmer also matches its answers to your level.</p>
+<h3 id="phone">On a phone or a narrow window</h3>
+<p>When the window is narrow (a phone, or a small window on a computer), Radio Elmer switches to a phone layout: one column, the tabs in a <b>☰ menu</b> button, larger buttons, and the simple channel list with each frequency under its name. Everything works the same; widen the window to get the full layout back.</p>
+<h3 id="learn">Learn radio</h3>
+<p><b>🎓 Learn radio</b> is a short course for people new to radio, shown at Experience levels 1–3. Before your first radio is read, open it from <b>Learn radio first</b> on the Get started panel. No radio is needed.</p>
+<ul>
+<li><b>Ten lessons</b> of 3–5 minutes each: what a two-way radio is, frequencies and bands, how far you can talk, simplex and repeaters, tones and privacy codes, antennas and power, the radio services, licences and call signs, talking on the air, and the rules. Each ends with a <i>Try it</i> and a quick check question (no grades).</li>
+<li><b>📊 Compare FRS, GMRS and ham</b>: licence, cost, who may use it, channels, power, repeaters, typical reach and radios, side by side.</li>
+<li><b>🧭 Choose my path</b>: four questions suggest a path. <i>No licence</i> covers listening, weather and FRS radios for the family. <i>GMRS</i> covers family and neighbourhood use with repeaters. <i>Amateur radio: Technician</i> covers studying, the exam and getting on the air. You can pick a different path, or change it later.</li>
+<li><b>Family radio card</b>: your family's main and backup channel (with the frequency), privacy code (with its tone in Hz), check-in times, meeting places, repeater and notes. <b>Print the card</b> makes a page for each radio bag, the fridge and the car. It also lists your GMRS call sign and the weather radio frequencies.</li>
+<li><b>Guides for the paths</b> (also on 🧭 Start here): <i>Set up FRS radios for the family</i> (by hand, since most FRS radios have no cable), <i>Get your GMRS licence</i> (a walk through the FCC's CORES and licence websites; Radio Elmer never handles the payment), <i>Make your first contact</i>, and <i>Check in to a net</i> (it spells your call sign in the phonetic alphabet).</li>
+<li><b>📚 Study for a ham exam</b>: Technician, General and Amateur Extra. <i>Daily study</i> gives 10 questions, new ones first, with the answer shown as you go; questions you miss come back more often. A <i>Practice exam</i> draws one question from each group, the same way the real exam is drawn, and scores it against the real pass mark. <i>Study a topic</i> works through one subelement. After three passing practice exams in a row, Radio Elmer says you're ready. <i>Find an exam session</i> links to the ARRL and HamStudy session searches and the FCC's FRN registration. Questions, answers and diagrams are the official pools from the NCVEC Question Pool Committee (public domain), and the screen shows which edition is in use and until when.</li>
+<li><b>Your licences</b> shows the ladder: no licence, GMRS, Technician, General and Amateur Extra, with ✓ on what you hold (from the Licenses tab) and the next step up outlined. GMRS and ham radio are separate licences, each with its own radios. A <b>Move up</b> button opens a short path for each rung: GMRS, Technician, General or Extra.</li>
+<li><b>What's new for you</b>: when Radio Elmer sees a new call sign, a higher licence class or a new radio, a card appears at the top of Learn radio. It lists what you can now do, which of your radios can do it, and the next steps. A note at the top of the screen points to it. Press <b>Done with this</b> to put a card away.</li>
+<li><b>Your path</b> lists its steps. Lessons and guides open from their step. A step ticks itself when Radio Elmer sees it done (a lesson finished, a guide finished, a licence or radio added). Steps you do away from the computer have <b>Mark done</b>.</li>
+</ul>
+<p class="tip">Adding repeaters near home never removes channels you already have: if channels 100 and up hold anything, the guide picks <b>Add after what's there</b>. The trip guide replaces the trip block, and Radio Elmer asks before it does.</p>
 </section>
 
 <section id="read">
@@ -239,7 +270,9 @@ try { const t = localStorage.getItem("theme"); if (t && t !== "auto") document.d
 <h2>13. Several radios</h2>
 <p>Add your radios in the setup assistant or in <b>Equipment → My radios</b>: type the make and model, choose base or portable, and press <b>Add this radio</b>. Any radio CHIRP can program by cable can be added (more than 500 models). <b>Remove</b> takes a radio off the list but keeps its files and backups.</p>
 <h3>Base station and portables</h3>
-<p>One radio is the <b>base station</b>; the others are <b>portables</b>. With <b>Keep in sync</b> on, a portable is matched to the base whenever you pick it and every time you read it: same channels wherever both radios can use them (home, weather, simplex and repeaters; trips packed to fit), so they can always talk to each other. <b>Sync now</b> does it on demand for any radio that has been read. Syncing only changes the portable's working copy; you review and send each radio yourself.</p>
+<p>Any radio can be a <b>base station</b>, and you can have more than one. Every other radio is a <b>portable</b> that <b>Follows</b> a base, or keeps <b>Its own channels</b>. A radio can only follow a base under the same licence: amateur radios follow an amateur base (say a UV-50X2 with UV-5R handhelds), and GMRS radios follow a GMRS base (one GMRS radio as the base, the others following it). GMRS radios are checked against the GMRS rules (GMRS channels, GMRS repeaters 5 MHz up, weather receive-only, and transmitting needs your GMRS licence), and <b>Find repeaters</b> lists GMRS repeaters while a GMRS radio is picked. With <b>Keep in sync</b> on, a portable is matched to the base whenever you pick it and every time you read it: same channels wherever both radios can use them (home, weather, simplex and repeaters; trips packed to fit), so they can always talk to each other. <b>Sync now</b> does it on demand for any radio that has been read. Syncing only changes the portable's working copy; you review and send each radio yourself.</p>
+<h3>Handhelds: only repeaters they can reach</h3>
+<p>A handheld reaches far fewer repeaters than a base station. In <b>My radios</b>, under <i>Keep in sync</i>, set <b>Repeaters</b> to <b>within 10, 15, 20 or 30 miles</b> of home. When that radio syncs with the base, repeaters farther away are left out (the sync note lists them); a left-out home channel is simply empty, so channel numbers still match the base, and the trip block fills with the nearest repeaters instead. Simplex, weather, and repeaters Radio Elmer can't find in the repeater listing are always kept. Distances come from your home town and the repeater listing, the same as the Channels tab's <b>Miles</b> column.</p>
 <h3>Settings shared by radios of one model</h3>
 <p>A portable in sync can also take its <b>settings</b> from another radio of the same model: in <b>My radios</b>, under <i>Keep in sync</i>, choose <b>Settings: same as UV-5R #1</b> (the default for the second and later radios of a model) or <b>its own</b>. Squelch, beeps, display, keys and so on are copied whenever the portable is synced or read. Settings that belong to one radio are never copied: its name tag, factory calibration, band limits and ID codes. Channel/frequency mode and the display channels follow the start-up position instead (Radio settings).</p>
 <p>To program a portable: pick it at the top, plug it in, press <b>Read from radio</b> (it's matched to the base straight away), check the changes, and <b>Send to radio</b>. Do the same for each portable.</p>
@@ -358,10 +391,30 @@ try { const t = localStorage.getItem("theme"); if (t && t !== "auto") document.d
 <p>Back up that folder to keep your setup. Updating or reinstalling Radio Elmer doesn't touch it.</p>
 </section>
 
+<section id="elmer">
+<h2>21. Ask Elmer (optional AI helper)</h2>
+<p><b>💬 Ask Elmer</b> is a chat with an AI helper that knows your own station. It's optional and off until you add a key: everything else in Radio Elmer works without it.</p>
+<h3>Turning it on</h3>
+<ol>
+<li>Open <b>💬 Ask Elmer</b> and press <b>AI setup</b>.</li>
+<li>Under <b>Quick setup</b>, press one of the provider buttons. Groq and Gemini are free to start; Claude gives the best answers at low cost on the lowest tier. Sign in there, create an API key and copy it.</li>
+<li>Paste the key and press <b>Set it up</b>. Radio Elmer works out which provider it is, picks a low-cost model and tests it.</li>
+</ol>
+<p><b>Keeping the cost down</b> sets the quality and cost (Lowest cost, Balanced, Best answers) and shows this month's use. <b>Advanced</b> lists every provider with its steps, lets you pick the exact model (<b>Load models</b>), test it, or remove a key. You pay the provider directly; Radio Elmer is free.</p>
+<p>Your key stays on this computer, encrypted by the computer's own secure storage (Windows data protection, the Mac Keychain, or the Linux keyring through <span class="mono">secret-tool</span>), is never shown again, and is sent only to that provider. A key saved by an earlier version is encrypted the next time Radio Elmer starts. On the website, Ask Elmer uses the site's own key, kept on Radio Elmer's server sealed with AES-256 encryption; there's nothing to set up.</p>
+<h3>Asking</h3>
+<p>Ask about your radios, repeaters, antenna, SWR or settings: "Which repeaters near home can my handheld reach?", "Why won't my radio scan?", "What does scan resume do?". With each question Elmer gets a summary of your station: licence class, home town, your radios and which is the base, the picked radio's channels and settings, your equipment, SWR readings and range-test results. Your call sign isn't sent. It can also look up repeaters from RepeaterBook (GMRS repeaters when a GMRS radio is picked).</p>
+<h3>Cards</h3>
+<p>When Elmer suggests a change you get a card: <b>Add channel</b> or a <b>setting</b> change, with what it replaces and why. Press <b>Apply</b> or <b>Dismiss</b>. Applying changes only the working copy of the radio named on the card (pick that radio first); you still review it on the Channels tab and press <b>Send to radio</b> yourself. Elmer never sends anything to a radio.</p>
+<p>Every card passes the same checks as a change you make by hand: your licence (ham rules on amateur radios, GMRS rules on GMRS radios), the locked home channels, and the radio's range and limits. Calibration, band limits, ID codes and the power-on message are never offered.</p>
+<p class="tip">AI can be wrong. Check a repeater by listening before you rely on it, and check anything important against RepeaterBook or the club's own page. <b>New conversation</b> starts over; cards you already applied stay applied. The conversation is kept in your Radio Elmer folder (<span class="mono">elmer_chat.json</span>).</p>
+</section>
+
 <section id="safety">
-<h2>21. Safety built in</h2>
+<h2>22. Safety built in</h2>
 <ul>
 <li>Nothing goes to a radio until you review the changes and confirm.</li>
+<li>Elmer, the optional AI helper, only suggests: its cards change the working copy when you press Apply, and pass the same licence and home-channel checks as your own edits.</li>
 <li>You must read the radio in each session before you can send to it.</li>
 <li>Every read and every send is saved as a backup, automatically, and never deleted by Radio Elmer.</li>
 <li>Home channels 0–19 are locked unless you unlock them for the session.</li>
@@ -372,7 +425,7 @@ try { const t = localStorage.getItem("theme"); if (t && t !== "auto") document.d
 </section>
 
 <section id="trouble">
-<h2>22. Troubleshooting</h2>
+<h2>23. Troubleshooting</h2>
 <table>
 <tr><th>Problem</th><th>Try</th></tr>
 <tr><td>"Radio did not respond" or the read stops</td><td>Push the cable plug in fully; make sure the radio is on; pick the right port (★, or ↻ after plugging in); close the CHIRP app if it's open; then try again.</td></tr>
@@ -387,7 +440,7 @@ try { const t = localStorage.getItem("theme"); if (t && t !== "auto") document.d
 </section>
 
 <section id="chirp">
-<h2>23. Radio Elmer and the CHIRP app</h2>
+<h2>24. Radio Elmer and the CHIRP app</h2>
 <p>Radio Elmer and the CHIRP app use the same radio drivers, and images saved by one open in the other. Only one of them can use a cable at a time, so close one before reading or sending with the other.</p>
 <p>Some CHIRP features aren't in Radio Elmer yet. Until they are, use the CHIRP app for:</p>
 <ul>
@@ -400,7 +453,7 @@ try { const t = localStorage.getItem("theme"); if (t && t !== "auto") document.d
 </section>
 
 <section id="credits">
-<h2>24. Credits and licences</h2>
+<h2>25. Credits and licences</h2>
 <ul>
 <li><b>CHIRP</b>, by Dan Smith (KK7DS) and the CHIRP contributors, chirpmyradio.com. GNU General Public License v3. Radio Elmer uses CHIRP's driver library and is shared under the same licence.</li>
 <li><b>RNNoise</b> noise suppression by Xiph.Org (BSD), through @shiguredo/rnnoise-wasm (Apache-2.0) and @sapphi-red/web-noise-suppressor (MIT).</li>
@@ -410,8 +463,5 @@ try { const t = localStorage.getItem("theme"); if (t && t !== "auto") document.d
 </section>
 </main>
 </div>
-<style>.hr-family{max-width:1180px;margin:0 auto;padding:0 16px 28px;color:var(--muted);font-size:14px}.hr-family a{color:var(--accent)}</style>
-<p class="hr-family">Part of <a href="https://homesteadready.org/">Homestead Ready</a>, free tools for land, homesteading, health, readiness and radio. <a href="https://www.facebook.com/groups/homesteadready" rel="noopener">Join the Facebook group</a>.</p>
-<!-- Cloudflare Web Analytics: anonymous visit counts, no cookies --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6e3da5add4e54a21a39d3fa37662ff8a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
