@@ -220,6 +220,7 @@ def _fetch_json(url, key, body=None, method="POST"):
 radio_ai.load_cfg = _load_cfg
 radio_ai.setup_action = lambda path, body: _ai("setup", body or {})
 radio_ai.record_usage = lambda *a, **k: None                       # the relay keeps the usage log
+radio_ai.save_cfg = lambda *a, **k: None                           # and the settings: nothing about AI is kept in the browser
 radio_ai._anthropic_create = lambda key, params: _attr(_ai("call", {"kind": "anthropic", "params": params}))
 radio_ai._fetch_json = _fetch_json
 
