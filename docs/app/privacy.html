@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Elmer Privacy</title>
+<meta name="description" content="What the Radio Elmer website keeps, who can see it, and how to delete it. In plain words.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239a4f1f'/%3E%3Cpath d='M16 7v18M9 12a10 10 0 0 0 0 8M23 12a10 10 0 0 1 0 8M5 9a15 15 0 0 0 0 14M27 9a15 15 0 0 1 0 14' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5efe2;--panel:#fffaf0;--ink:#2b2a24;--muted:#5d5848;--line:#e0d5bd;--accent:#9a4f1f;--head:#2f4a32}
+@media (prefers-color-scheme: dark){:root{--bg:#1a1d16;--panel:#252a1f;--ink:#ece5d4;--muted:#b5ad99;--line:#3a3f31;--accent:#d9884c;--head:#cfdcb8;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:14px}
+h1,h2{color:var(--head);margin:0 0 6px} h1{font-size:26px} h2{font-size:19px}
+p{margin:8px 0} ul{margin:6px 0;padding-left:22px} li{margin:3px 0} a{color:var(--accent)} .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">← Radio Elmer</a></p>
+  <h1>Privacy</h1>
+  <p class="muted">What the Radio Elmer website keeps, who can see it, and how to make it go away. In plain words.</p>
+
+  <div class="card">
+    <h2>What is kept</h2>
+    <p>The website is the Radio Elmer app, and it keeps the same <b>Radio Elmer folder</b> the desktop app keeps on a computer. In it:</p>
+    <ul>
+      <li><b>Your licences</b>, if you add them: call signs, licence class and expiry dates. If you press <b>Look up</b>, the FCC's public record for that call sign is saved too: the name, mailing address and FCC Registration Number (FRN) on the licence.</li>
+      <li><b>Your home town</b>, if you give it, and its map position, used to find what's near you.</li>
+      <li><b>Your radios</b>: the names you give them and their make and model. Each radio's <b>working copy</b> and a <b>backup</b> of every read, send and opened file. A radio's memory holds its channels and settings, including any start-up message you programmed, which may be your call sign.</li>
+      <li><b>What you set up in Radio Elmer</b>: trips and channel plans, your station equipment and SWR readings, setup guides, the family radio card, your experience level, and where you are in the lessons, guides and exam practice.</li>
+      <li><b>If you sign in</b>: your email address, so Radio Elmer can send you a sign-in code.</li>
+    </ul>
+    <p><b>Without an account</b>, the whole folder stays in this browser on this computer, and nothing is sent to Radio Elmer. <b>Signed in</b>, it's also kept in your account, so it follows you to any computer.</p>
+    <p>Not kept: passwords (there are none), payment details, or anything about the computer or phone you use. The programming cable talks only to the page in your browser.</p>
+  </div>
+
+  <div class="card">
+    <h2>Who can see it</h2>
+    <p>Only you. Every file in an account is stored under a rule in the database that lets a signed-in person read and change their own files and nobody else's. There are no shared lists, no public profiles and no sharing, and nothing is posted anywhere.</p>
+  </div>
+
+  <div class="card">
+    <h2>Where it lives, and who else is involved</h2>
+    <ul>
+      <li><b>Supabase</b> keeps the accounts and the files in them.</li>
+      <li><b>Resend</b> sends the sign-in code emails.</li>
+      <li><b>GitHub Pages</b> serves the website's pages.</li>
+      <li><b>jsDelivr</b> and <b>PyPI</b> supply the parts the page loads each time it starts: the Python that runs Radio Elmer in the browser, CHIRP's radio drivers and the sign-in code.</li>
+      <li>Visits to radioelmer.org are counted with <b>Cloudflare Web Analytics</b>, which uses no cookies and collects no personal information.</li>
+      <li>Online look-ups: a call sign you look up goes to <b>callook.info</b> (FCC records), and weather station lists come from <b>weather.gov</b>. Repeater lists come from <b>RepeaterBook</b> (through CHIRP's copy), fetched by Radio Elmer's relay at relay.radioelmer.org one US state at a time, so the place you search never leaves your browser. Nothing else about you is sent.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Taking it with you, or deleting it</h2>
+    <p><b>Backups &amp; files</b> lets you save any radio's working copy or backup as a <span style="font-family:monospace">.img</span> file, which CHIRP and the Radio Elmer desktop app can open.</p>
+    <p>Removing a radio takes it off your list but keeps its backups. <b>Account → Delete my account</b> (at the top of the screen) removes your sign-in and everything kept with it, at once and for good. To clear what's kept in a browser, clear that browser's site data for radioelmer.org.</p>
+    <p class="muted">Questions: open an issue at <a href="https://github.com/wcwilkins2025/radio-elmer/issues">github.com/wcwilkins2025/radio-elmer</a>.</p>
+  </div>
+</main>
+</body>
+</html>
